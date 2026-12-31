@@ -5,3 +5,5 @@ build/
 *.zip
 *.tar.*
 *.log
+/small_families
+/numerics/small_families

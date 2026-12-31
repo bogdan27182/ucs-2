@@ -13,6 +13,7 @@ For weights $x_a\ge2.29316\ldots$ the theorem was proved by Andres Aguilera in [
 | Directory | Contents |
 | --- | --- |
 | [lean/](lean/) | Lean 4 proof of Theorem A, Theorem 2.1, Corollary 1.1 and Corollary 1.2, with no unproved hypotheses |
+| [numerics/](numerics/) | Program for the check of small families in Section 7. The proof does not use it. |
 
 The exact statements are in [lean/Challenge.lean](lean/Challenge.lean).
 
@@ -33,6 +34,17 @@ PASS  Theorem A, Corollaries 1.1 and 1.2
 ~~~
 
 The [Lean guide](lean/README.md) lists the statements and the files.
+
+## Check the small families
+
+The program lists all intersection-closed families of subsets of $[n]$ that contain the empty set, for $n\le5$, and checks the conclusion of Theorem 2.1 for equal weights $1.05,1.10,\ldots,1.50$ in exact integer arithmetic. It needs a C compiler and runs for a few seconds.
+
+~~~sh
+cc -O2 numerics/small_families.c -o small_families
+./small_families
+~~~
+
+A successful run reports 2747402 families for $n=5$ and ends with `PASS`.
 
 ## License
 
