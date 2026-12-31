@@ -1,6 +1,6 @@
 # Lean 4 formalization
 
-This project proves Theorem A with its case of equality, Theorem 2.1, Corollary 1.1 and Corollary 1.2 of the paper. It also proves that $s_*$ exists and is unique, that $1.549595<s_*<1.549596$, and that the family of all subsets of a finite set attains the bound of Theorem A. Nothing is assumed beyond the hypotheses of these statements. The remarks in Section 7 of the paper are not formalized.
+This project proves Theorem A with its case of equality, Theorem 2.1, Corollary 1.1 and Corollary 1.2 of the paper. It also proves that $s_{\ast}$ exists and is unique, that $1.549595\lt s_{\ast}\lt 1.549596$, and that the family of all subsets of a finite set attains the bound of Theorem A. Nothing is assumed beyond the hypotheses of these statements. The remarks in Section 7 of the paper are not formalized.
 
 ## Build and inspect
 
@@ -17,7 +17,7 @@ To read what is proved, it is enough to read [Challenge.lean](Challenge.lean). I
 
 | File | Content |
 | --- | --- |
-| [Challenge.lean](Challenge.lean) | The statements `threshold_existsUnique` and `threshold_bounds` for the number $s_*$, `theoremA`, `theoremA_strict`, `bound_attained`, `corollary_1_1` and `corollary_1_2` |
+| [Challenge.lean](Challenge.lean) | The statements `threshold_existsUnique` and `threshold_bounds` for the number $s_{\ast}$, `theoremA`, `theoremA_strict`, `bound_attained`, `corollary_1_1` and `corollary_1_2` |
 | [Solution.lean](Solution.lean) | The proofs of these statements from the library |
 | [Defs.lean](WeightedUnionClosed/Defs.lean) | The product law, the closure of a set, the functions $G_i$ and equation (1.1) |
 | [Generator.lean](WeightedUnionClosed/Generator.lean) | Section 3 of the paper, due to Aguilera: the law of the random set $Y$ |

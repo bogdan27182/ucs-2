@@ -2,7 +2,7 @@
 
 Supplementary material for the paper *A sharp frequency bound for weighted union-closed families* by Bogdan Dumitru.
 
-Give every element $a$ a real weight $x_a$, let $v$ be a positive increasing function on the members of a family $\mathcal F$, and put $w(A)=v(A)\prod_{a\in A}x_a$. Let $s_*=1.549595\ldots$ be the unique solution $s\ge3/2$ of $s\bigl((1+s)^{2/s}-(1+s)^{(1+s)/s^2}\bigr)=1$. Theorem A states that in every finite union-closed family $\mathcal F$ of finite sets with a nonempty member, if $x_a>s_*$ for all $a$, then some element $a$ of the union satisfies
+Give every element $a$ a real weight $x_a$, let $v$ be a positive increasing function on the members of a family $\mathcal F$, and put $w(A)=v(A)\prod_{a\in A}x_a$. Let $s_{\ast}=1.549595\ldots$ be the unique solution $s\ge3/2$ of $s\bigl((1+s)^{2/s}-(1+s)^{(1+s)/s^2}\bigr)=1$. Theorem A states that in every finite union-closed family $\mathcal F$ of finite sets with a nonempty member, if $x_a\gt s_{\ast}$ for all $a$, then some element $a$ of the union satisfies
 
 $$\sum_{A\in\mathcal F,\ a\in A}w(A)\ \ge\ \frac{x_a}{1+x_a}\sum_{A\in\mathcal F}w(A).$$
 
