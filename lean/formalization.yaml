@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A sharp frequency bound for weighted union-closed families"
+  description: >-
+    Give every element a of a finite union-closed family F of finite sets a real weight x_a, and every member A the
+    product of the weights of its elements, times a positive factor v(A) that does not decrease when A grows. Let
+    s_* = 1.549595... be the unique solution s >= 3/2 of s((1+s)^(2/s) - (1+s)^((1+s)/s^2)) = 1. The main theorem
+    states that if F has a nonempty member and all weights are larger than s_*, then for some element a of the
+    union, the members that contain a have at least the share x_a/(1+x_a) of the total weight. The inequality is
+    strict for some a, unless v is constant and F consists of all subsets of its union, where this share is attained
+    for every element. For weights that are at least 2.29316... the theorem is due to Andres Aguilera. The case in
+    which all weights are 1 and v = 1 is Frankl's union-closed sets conjecture, which is not proved here. Two
+    consequences are included. Some element belongs to A for at least two thirds of the pairs (A, B) with A in F and
+    B a subset of A. If the union is partitioned into classes with at least two elements each, and membership of a
+    set in F depends only on the classes that it meets, then some element lies in at least half of the members of F.
+  authors:
+    - "Bogdan Dumitru"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Bogdan Dumitru"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05A20"]
+
+sources:
+  - title: "A sharp frequency bound for weighted union-closed families"
+    authors:
+      - "Bogdan Dumitru"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Manuscript by the author of this repository, prepared together with the formalization. It has not been
+      peer-reviewed.
+    author_endorsement: "participated"
+  - title: "Biased sampling and products of frequencies in intersection-closed families"
+    authors:
+      - "Andres Aguilera"
+    id: "doi:10.5281/zenodo.25533525"
+    type: "paper"
+    location: "https://zenodo.org/records/25533525"
+    relationship: "background"
+    note: >-
+      Proves the main theorem, including the factor v and the case of equality, for weights that are at least
+      2.29316.... The random generator used here (Section 3 of our paper, Generator.lean) is from this work, and the
+      main inequality (Theorem 5.1, Main.lean) sharpens its Lemma 3.
+    author_endorsement: "not-contacted"
+  - title: "Blow-up trick in combinatorics"
+    authors:
+      - "Veronica Phan"
+    id: "arXiv:2605.06725"
+    type: "paper"
+    location: "https://arxiv.org/abs/2605.06725"
+    relationship: "background"
+    note: >-
+      Conjecture 3 of this paper is the inequality of the main theorem with v = 1 for all weights at least 1. The
+      main theorem proves it for weights larger than s_*.
+    author_endorsement: "not-contacted"
+  - title: "The union-closed sets conjecture for non-uniform distributions"
+    authors:
+      - "Masoud Zargar"
+    id: "arXiv:2305.19338"
+    type: "paper"
+    location: "https://arxiv.org/abs/2305.19338"
+    relationship: "background"
+    note: "Earlier results on weighted forms of Frankl's conjecture."
+    author_endorsement: "not-contacted"
+  - title: "Frankl's frequency inequality at positive tilt, after Gilmer and Sawin"
+    authors:
+      - "Floris Alderliefste"
+    id: "Hexagon:2612.00261"
+    type: "paper"
+    location: "https://hexagonmath.org/abs/2612.00261"
+    relationship: "background"
+    note: >-
+      Proves a share slightly above 1/2 for smaller weights, from about 1.59, by an entropy argument. It does not
+      give the share x_a/(1+x_a).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/bogdan27182/ucs-1"
+    relationship: "independent"
+    note: >-
+      Lean material by the same author for a frequency bound for unweighted union-closed families. The theorem and
+      the method are different, and no code is shared.
+
+status:
+  scope: >-
+    Challenge.lean states Theorem A with the case of equality, Corollary 1.1 and Corollary 1.2 of the paper, the
+    existence, uniqueness and numerical value of s_*, and the equality for the family of all subsets. All of them
+    are proved without further hypotheses. The library also proves Theorem 2.1 of the paper, the form for
+    intersection-closed families in which Theorem A is proved. Not formalized are the remarks in Section 7 of the
+    paper, on the role of s_* in the method, on families that are closed only for almost all pairs, and on a computer
+    enumeration of small cases.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents working with Lean, Mathlib and numerical experiments, directed by the author
+      cost:
+        wall_time: "about four days for the search, the proof and the formalization"
+        spend_usd: "not tracked"
+        hardware: "a desktop computer for Lean and a server for numerical experiments"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    AI systems found the proof, reviewed it, wrote the Lean code and prepared the manuscript and this metadata. The
+    author chose the problem, directed the search and takes responsibility for the result.
+
+fidelity:
+  divergences: >-
+    The statements agree with the paper. The proof follows Sections 2 to 6 of the paper. Lemma 3.1 is proved by
+    induction for the weights of the law of Y, without a random process, and Lemma 6.1 uses slightly different
+    estimates.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    AI agents compared the Lean statements with the paper. They searched arXiv, Hexagon, aiXiv and Zenodo in December
+    2026 and found no earlier proof of the main theorem for weights below 2.29316. No independent mathematician has
+    reviewed the statements or the claim that the result is new.
+
+alignment:
+  namespace: "WeightedUnionClosed"
+  statements:
+    - source: "The number s_* in Theorem A"
+      lean: "WeightedUnionClosed.threshold_existsUnique"
+      module: "Challenge"
+      status: "proved"
+      note: "Existence and uniqueness of the solution s >= 3/2 of equation (1.1)."
+    - source: "The value 1.549595... of s_* in Theorem A"
+      lean: "WeightedUnionClosed.threshold_bounds"
+      module: "Challenge"
+      status: "proved"
+      note: "The solution lies strictly between 1.549595 and 1.549596."
+    - source: "Theorem A, inequality (1.2)"
+      lean: "WeightedUnionClosed.theoremA"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The number s is any solution s >= 3/2 of equation (1.1), so it is s_*. The union of F is written F.sup id. The
+        weights are only restricted on the union, and v only on F.
+    - source: "Theorem A, the case of equality"
+      lean: "WeightedUnionClosed.theoremA_strict"
+      module: "Challenge"
+      status: "proved"
+      note: "Either the inequality is strict for some element, or v is constant on F and F consists of all subsets."
+    - source: "The equality for the family of all subsets, stated after Theorem A"
+      lean: "WeightedUnionClosed.bound_attained"
+      module: "Challenge"
+      status: "proved"
+      note: "Holds for all positive weights and every element of the ground set. A constant factor v cancels."
+    - source: "Corollary 1.1"
+      lean: "WeightedUnionClosed.corollary_1_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Theorem A with all weights equal to 2 and v = 1, stated for the numbers of pairs."
+    - source: "Corollary 1.2"
+      lean: "WeightedUnionClosed.corollary_1_2"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The classes are the parts of a Finpartition of the union of F. The weights in the proof are at least 3, so
+        this already follows from Aguilera's theorem.
+
+acknowledgements: "The proof uses Lean 4 and Mathlib."

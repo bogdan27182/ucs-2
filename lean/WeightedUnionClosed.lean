@@ -1,0 +1,12 @@
+module
+
+public import WeightedUnionClosed.Defs
+public import WeightedUnionClosed.Generator
+public import WeightedUnionClosed.Correlation
+public import WeightedUnionClosed.Main
+public import WeightedUnionClosed.Layers
+public import WeightedUnionClosed.Dual
+public import WeightedUnionClosed.Family
+public import WeightedUnionClosed.Threshold
+public import WeightedUnionClosed.TheoremA
+public import WeightedUnionClosed.Classes

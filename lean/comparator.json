@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeightedUnionClosed.threshold_existsUnique",
+    "WeightedUnionClosed.threshold_bounds",
+    "WeightedUnionClosed.theoremA",
+    "WeightedUnionClosed.theoremA_strict",
+    "WeightedUnionClosed.bound_attained",
+    "WeightedUnionClosed.corollary_1_1",
+    "WeightedUnionClosed.corollary_1_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
